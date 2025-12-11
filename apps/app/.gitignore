@@ -1,0 +1,86 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.staging
+.env.staging.local
+
+# API Keys and Secrets
+*.secret
+*secret*
+*api-key*
+*apikey*
+*credentials*
+*credential*
+*token*
+*.token
+
+# Configuration files that might contain secrets
+config.json
+config.local.json
+secrets.json
+credentials.json
+*.config.json
+*.secrets.json
+*.credentials.json
+
+# Setup files that might contain API keys
+SETUP.md
+setup.md
+SETUP*.md
+setup*.md
+*setup*.md
+*SETUP*.md
+
+# Documentation that might contain keys
+*_KEYS.md
+*_SECRETS.md
+*_CREDENTIALS.md
+*_API_KEYS.md
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
