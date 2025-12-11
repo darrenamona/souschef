@@ -1,0 +1,93 @@
+/* include only morph + ripple subset from your snippet */
+:root {
+  --success: #34d399;
+  --size: 22px;
+}
+.morph {
+  --s: var(--size);
+  width: calc(var(--s) * 1.4);
+  height: calc(var(--s) * 1.4);
+  display: inline-grid;
+  place-items: center;
+}
+.morph input {
+  display: none;
+}
+.morph .tile {
+  width: calc(var(--s) * 1);
+  height: calc(var(--s) * 1);
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  place-items: center;
+  transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.morph .tick {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: transform 0.28s, opacity 0.2s;
+}
+.morph input:checked + .tile {
+  border-color: rgba(52, 211, 153, 0.95);
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.12), rgba(52, 211, 153, 0.06));
+  transform: scale(1.04);
+}
+.morph input:checked + .tile .tick {
+  opacity: 1;
+  transform: scale(1);
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.4);
+  transform: scale(0);
+  animation: ripple 600ms linear;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+/* Better visible checkbox boundary on light backgrounds */
+.morph .tile {
+  position: relative;
+  border: 2px solid rgba(0, 0, 0, 0.1); /* soft outline */
+  background: rgba(255, 255, 255, 0.8);
+  transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.morph:hover .tile {
+  border-color: rgba(52, 211, 153, 0.6);
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.3);
+}
+
+.morph input:checked + .tile {
+  border-color: rgba(52, 211, 153, 0.95);
+  background: linear-gradient(
+    180deg,
+    rgba(52, 211, 153, 0.15),
+    rgba(52, 211, 153, 0.08)
+  );
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
+}
+
+.morph .tick {
+  width: 18px;
+  height: 18px;
+  stroke: var(--success);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.morph input:checked + .tile .tick {
+  opacity: 1;
+  transform: scale(1);
+}
